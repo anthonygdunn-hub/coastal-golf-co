@@ -842,6 +842,26 @@ footer .base .adm{display:block;margin-top:6px}
   .a-check .tick{stroke-dashoffset:0}
   .head::before,.head::after{transform:none}
 }
+/* ---------- promo films (13 Dec 2026): landscape on desktop, vertical on phones, hosted in Supabase cgc-media ---------- */
+.vids{padding-top:80px;padding-bottom:80px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.pvid{margin:0}
+.pvid video{display:block;width:100%;height:auto;border-radius:18px;background:#01162e;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 14px 34px rgba(1,22,46,.22)}
+.pvid .v-p{display:none}
+.pvid figcaption{margin-top:16px;text-align:center}
+.pvid figcaption b{display:block;font:600 22px/1.25 var(--display);color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
+.pvid figcaption a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;color:var(--bronze-t);text-decoration:none}
+.pvid figcaption a .i{width:18px;height:18px}
+.svc-vid{max-width:900px;margin:0 auto 70px}
+@media (max-width:760px){
+  .vids{padding-top:56px;padding-bottom:56px}
+  .pvid .v-l{display:none}.pvid .v-p{display:block;aspect-ratio:9/16;max-height:78vh;width:auto;max-width:100%;margin:0 auto}
+  .vgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:28px -16px 0;padding:6px 16px 10px;-webkit-overflow-scrolling:touch}
+  .vgrid .pvid{flex:0 0 78%;scroll-snap-align:center}
+  .vgrid .pvid .v-p{width:100%;max-height:none}
+  .svc-vid{margin-bottom:50px}
+}
+
 
 /* promise strip */
 .promise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:18px;animation:up .9s cubic-bezier(.2,.8,.2,1) .72s both}
@@ -1446,6 +1466,8 @@ footer .base .adm{display:block;margin-top:6px}
       if (el) setTimeout(function(){ el.scrollIntoView({behavior: changed || RM ? 'auto' : 'smooth'}); }, changed ? 60 : 0);
     }
   }
+  document.addEventListener('play', function(e){ document.querySelectorAll('video').forEach(function(v){ if (v !== e.target) v.pause(); }); }, true);
+  addEventListener('hashchange', function(){ document.querySelectorAll('video').forEach(function(v){ v.pause(); }); });
   addEventListener('hashchange', route); route();
 
   /* cookie consent: nothing loads until Accept */

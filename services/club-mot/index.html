@@ -842,6 +842,26 @@ footer .base .adm{display:block;margin-top:6px}
   .a-check .tick{stroke-dashoffset:0}
   .head::before,.head::after{transform:none}
 }
+/* ---------- promo films (13 Dec 2026): landscape on desktop, vertical on phones, hosted in Supabase cgc-media ---------- */
+.vids{padding-top:80px;padding-bottom:80px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.pvid{margin:0}
+.pvid video{display:block;width:100%;height:auto;border-radius:18px;background:#01162e;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 14px 34px rgba(1,22,46,.22)}
+.pvid .v-p{display:none}
+.pvid figcaption{margin-top:16px;text-align:center}
+.pvid figcaption b{display:block;font:600 22px/1.25 var(--display);color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
+.pvid figcaption a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;color:var(--bronze-t);text-decoration:none}
+.pvid figcaption a .i{width:18px;height:18px}
+.svc-vid{max-width:900px;margin:0 auto 70px}
+@media (max-width:760px){
+  .vids{padding-top:56px;padding-bottom:56px}
+  .pvid .v-l{display:none}.pvid .v-p{display:block;aspect-ratio:9/16;max-height:78vh;width:auto;max-width:100%;margin:0 auto}
+  .vgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:28px -16px 0;padding:6px 16px 10px;-webkit-overflow-scrolling:touch}
+  .vgrid .pvid{flex:0 0 78%;scroll-snap-align:center}
+  .vgrid .pvid .v-p{width:100%;max-height:none}
+  .svc-vid{margin-bottom:50px}
+}
+
 
 /* promise strip */
 .promise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:18px;animation:up .9s cubic-bezier(.2,.8,.2,1) .72s both}
@@ -1046,6 +1066,7 @@ footer .base .adm{display:block;margin-top:6px}
 <section class="phero hasbg"><img loading="lazy" decoding="async" class="phbg" src="/img/42828188d0.webp" alt="" width="1400" height="875" fetchpriority="high"><span class="phcred">Stuart&#8217;s workshop</span><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/services/">Services</a> <span aria-hidden="true">›</span> Club MOT</nav><span class="ico a-check pico" style="--c:var(--green)" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path class="tick" d="m9 14 2 2 4-4"/></svg></span><p class="script"><span data-k="svc.club-mot.price">£30 a bag</span></p><h1>CLUB MOT</h1><p class="hsub">(Maintenance, Overhaul and Testing)</p><p class="lead">A full health check for your whole bag. Think of it as a service for your clubs: we check everything, tell you what we find, and only fix what you want fixed.</p><div class="flag"><svg class="i"><use href="#flagi"/></svg>Written report included</div><div class="ctas"><a class="btn btn-gold" href="/?book=Club+MOT#contact" data-svc="Club MOT">Book an MOT<svg class="i"><use href="#arrow"/></svg></a><a class="btn btn-line tel" href="tel:+447792554989"><svg class="i"><use href="#phone"/></svg>07792 554989</a></div></div><div class="waves" aria-hidden="true"></div></section>
 <section class="s paper" style="padding-top:40px">
   <div class="wrap">
+    
     <div class="twocol">
       <div class="panel" data-r><h2>WHAT WE CHECK</h2><ul class="ticks" data-r><li>Grips: wear, size and alignment</li><li>Loft and lie of every iron and wedge</li><li>Shafts: dents, cracks, rust and looseness</li><li>Heads and ferrules: rattles, loose bonds, damage</li><li>Club lengths and swingweights across the set</li><li>Faces and grooves, especially on wedges</li><li>Putter loft, lie and grip</li></ul></div>
       <div class="panel" data-r style="--d:.1s"><h2>WHEN TO BOOK ONE</h2><ul class="ticks warn" data-r><li>Before the season starts</li><li>When you've bought second-hand clubs</li><li>If your ball flight has changed and you can't work out why</li><li>If your 7 iron goes further than your 6 iron, or the gaps between clubs don't add up</li><li>Once a year, as a routine check</li></ul></div>
@@ -1462,6 +1483,8 @@ footer .base .adm{display:block;margin-top:6px}
       if (el) setTimeout(function(){ el.scrollIntoView({behavior: changed || RM ? 'auto' : 'smooth'}); }, changed ? 60 : 0);
     }
   }
+  document.addEventListener('play', function(e){ document.querySelectorAll('video').forEach(function(v){ if (v !== e.target) v.pause(); }); }, true);
+  addEventListener('hashchange', function(){ document.querySelectorAll('video').forEach(function(v){ v.pause(); }); });
   addEventListener('hashchange', route); route();
 
   /* cookie consent: nothing loads until Accept */

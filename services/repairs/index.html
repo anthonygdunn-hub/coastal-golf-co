@@ -842,6 +842,26 @@ footer .base .adm{display:block;margin-top:6px}
   .a-check .tick{stroke-dashoffset:0}
   .head::before,.head::after{transform:none}
 }
+/* ---------- promo films (13 Dec 2026): landscape on desktop, vertical on phones, hosted in Supabase cgc-media ---------- */
+.vids{padding-top:80px;padding-bottom:80px}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:40px}
+.pvid{margin:0}
+.pvid video{display:block;width:100%;height:auto;border-radius:18px;background:#01162e;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),0 14px 34px rgba(1,22,46,.22)}
+.pvid .v-p{display:none}
+.pvid figcaption{margin-top:16px;text-align:center}
+.pvid figcaption b{display:block;font:600 22px/1.25 var(--display);color:var(--navy);text-transform:uppercase;letter-spacing:.03em}
+.pvid figcaption a{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;color:var(--bronze-t);text-decoration:none}
+.pvid figcaption a .i{width:18px;height:18px}
+.svc-vid{max-width:900px;margin:0 auto 70px}
+@media (max-width:760px){
+  .vids{padding-top:56px;padding-bottom:56px}
+  .pvid .v-l{display:none}.pvid .v-p{display:block;aspect-ratio:9/16;max-height:78vh;width:auto;max-width:100%;margin:0 auto}
+  .vgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:28px -16px 0;padding:6px 16px 10px;-webkit-overflow-scrolling:touch}
+  .vgrid .pvid{flex:0 0 78%;scroll-snap-align:center}
+  .vgrid .pvid .v-p{width:100%;max-height:none}
+  .svc-vid{margin-bottom:50px}
+}
+
 
 /* promise strip */
 .promise{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 12px;margin-top:18px;animation:up .9s cubic-bezier(.2,.8,.2,1) .72s both}
@@ -1046,6 +1066,7 @@ footer .base .adm{display:block;margin-top:6px}
 <section class="phero hasbg"><img loading="lazy" decoding="async" class="phbg" src="/img/60e13ebb84.webp" alt="" width="1400" height="875" fetchpriority="high"><span class="phcred">Stuart&#8217;s workshop</span><div class="wrap"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/services/">Services</a> <span aria-hidden="true">›</span> Repairs</nav><span class="ico a-wrench pico" style="--c:var(--bronze)" aria-hidden="true"><svg class="i"><use href="#wrench"/></svg></span><p class="script"><span data-k="svc.repairs.price">From £5</span></p><h1>REPAIRS</h1><p class="lead">Loose heads, rattles, snapped shafts and split ferrules. Most problems are fixable, and usually for a lot less than replacing the club you trust.</p><div class="flag"><svg class="i"><use href="#flagi"/></svg>Quote first · most back within 72 hours</div><div class="ctas"><a class="btn btn-gold" href="/?book=Repairs#contact" data-svc="Repairs">Book a repair<svg class="i"><use href="#arrow"/></svg></a><a class="btn btn-line tel" href="tel:+447792554989"><svg class="i"><use href="#phone"/></svg>07792 554989</a></div></div><div class="waves" aria-hidden="true"></div></section>
 <section class="s paper" style="padding-top:40px">
   <div class="wrap">
+    <figure class="pvid svc-vid" data-r><video class="v-l" controls playsinline preload="none" width="1280" height="720" poster="https://acdpgarasgfhvupzsbxf.supabase.co/storage/v1/object/public/cgc-media/video/v1/repairs-169.jpg" aria-label="A short film about a loose club head"><source src="https://acdpgarasgfhvupzsbxf.supabase.co/storage/v1/object/public/cgc-media/video/v1/repairs-169.mp4" type="video/mp4"></video><video class="v-p" controls playsinline preload="none" width="720" height="1280" poster="https://acdpgarasgfhvupzsbxf.supabase.co/storage/v1/object/public/cgc-media/video/v1/repairs-916.jpg" aria-label="A short film about a loose club head"><source src="https://acdpgarasgfhvupzsbxf.supabase.co/storage/v1/object/public/cgc-media/video/v1/repairs-916.mp4" type="video/mp4"></video><figcaption><b>“Should have got it reglued.”</b></figcaption></figure>
     <div class="twocol">
       <div class="panel" data-r><h2>WHAT WE FIX</h2><ul class="ticks" data-r><li>Loose or rattling clubheads, re-bonded with proper epoxy</li><li>Snapped, bent or damaged shafts replaced, steel or graphite</li><li>Worn, cracked or slipped ferrules replaced</li><li>Clubs lengthened or shortened, with the swingweight checked</li><li>Junior clubs cut down or extended as they grow</li><li>Adaptors fitted to adjustable drivers, fairway woods and hybrids</li></ul></div>
       <div class="panel" data-r style="--d:.1s"><h2>SIGNS SOMETHING'S WRONG</h2><ul class="ticks warn" data-r><li>The head twists, clicks or feels loose at impact</li><li>A rattle when you shake the club</li><li>A crack, dent or kink in the shaft</li><li>A ferrule that has slid up the shaft or split</li></ul></div>
@@ -1462,6 +1483,8 @@ footer .base .adm{display:block;margin-top:6px}
       if (el) setTimeout(function(){ el.scrollIntoView({behavior: changed || RM ? 'auto' : 'smooth'}); }, changed ? 60 : 0);
     }
   }
+  document.addEventListener('play', function(e){ document.querySelectorAll('video').forEach(function(v){ if (v !== e.target) v.pause(); }); }, true);
+  addEventListener('hashchange', function(){ document.querySelectorAll('video').forEach(function(v){ v.pause(); }); });
   addEventListener('hashchange', route); route();
 
   /* cookie consent: nothing loads until Accept */
